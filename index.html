@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LED and Laser Diode: Emission Wavelength and Threshold</title>
+<meta name="sim-topic" content="LED and Laser Diode: Emission Wavelength and Threshold">
+<meta name="sim-unit" content="Unit 4 - Physics of Semiconductors">
+<meta name="sim-student" content="VEDHA VIKASHINI D">
+<meta name="sim-reg" content="715526106164">
+<meta name="sim-type" content="concept">
+<meta name="description" content="Choose a semiconductor and drive current to see the LED colour, the laser threshold and the light-current curve.">
+<style>
+:root{--bg:#e9f1ed;--surface:#ffffff;--surface2:#f1f7f4;--border:#cddfd6;--text:#0f2620;--muted:#4d695e;--green:#0b6b54;--green2:#12926f;--green-soft:#dcf0e8;--on-green:#ffffff;--orange:#ee6a0c;--orange-ink:#b34700;--orange-soft:rgba(238,106,12,.15);--wave:#0b7a5e;--env:#7a948a;--grid:#e0ebe5;--axis:#9bb3a9;--hdr1:#063a30;--hdr2:#0d6b54}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#06110e;--surface:#0d1d18;--surface2:#112821;--border:#1f3a30;--text:#e4f3ed;--muted:#8fb0a3;--green:#35d6a0;--green2:#1fae80;--green-soft:#10352a;--on-green:#04140e;--orange:#ff9242;--orange-ink:#ffac6c;--orange-soft:rgba(255,146,66,.17);--wave:#4fe3b0;--env:#6f8f83;--grid:#173026;--axis:#4a6a5e;--hdr1:#05211a;--hdr2:#0b3d30}}
+:root[data-theme="dark"]{--bg:#06110e;--surface:#0d1d18;--surface2:#112821;--border:#1f3a30;--text:#e4f3ed;--muted:#8fb0a3;--green:#35d6a0;--green2:#1fae80;--green-soft:#10352a;--on-green:#04140e;--orange:#ff9242;--orange-ink:#ffac6c;--orange-soft:rgba(255,146,66,.17);--wave:#4fe3b0;--env:#6f8f83;--grid:#173026;--axis:#4a6a5e;--hdr1:#05211a;--hdr2:#0b3d30}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+header{background:linear-gradient(110deg,var(--hdr1),var(--hdr2));color:#fff;display:flex;align-items:center;gap:12px;padding:8px 16px;flex-wrap:wrap}
+header svg{width:34px;height:34px;flex:none}
+.ttl{flex:1;min-width:200px}
+h1{font-size:18px;margin:0;line-height:1.2}
+.sub{font-size:12px;opacity:.85}
+.chip{background:var(--orange);color:#fff;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:700;white-space:nowrap}
+button,select{font:inherit;color:var(--text)}
+.btn{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 12px;cursor:pointer;min-height:36px}
+.btn:hover{border-color:var(--green)}
+.btn.pri{background:var(--green);color:var(--on-green);border-color:var(--green)}
+header .btn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)}
+#ctl{background:var(--surface);border-bottom:1px solid var(--border);padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end}
+.f{display:flex;flex-direction:column;gap:2px;min-width:150px;flex:1 1 150px}
+.f label{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:6px}
+.f label b{color:var(--orange-ink)}
+input[type=range]{width:100%;accent-color:var(--orange);height:24px}
+select{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:6px;min-height:36px}
+.grp{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.seg button[aria-pressed=true]{background:var(--orange);color:#fff;border-color:var(--orange)}
+#tabs{display:none;gap:6px;padding:8px 14px 0}
+#tabs button{flex:1;min-height:44px;border:1px solid var(--border);background:var(--surface);border-radius:10px 10px 0 0;cursor:pointer;font-weight:600}
+#tabs button[aria-selected=true]{background:var(--green);color:var(--on-green);border-color:var(--green)}
+main{flex:1;min-height:0;padding:10px 14px;display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;min-height:0;min-width:0;display:flex;flex-direction:column;overflow:auto}
+.card[hidden]{display:none}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--green);margin:0 0 6px}
+#cVis{grid-column:span 8}#cRead{grid-column:span 4}#cAbs,#cEq,#cCh{grid-column:span 4}
+body[data-mode=all] main{grid-template-rows:1fr 1fr}
+body[data-mode=two] main,body[data-mode=three] main{overflow:auto;align-content:start}
+body[data-mode=two] #cCh{grid-column:span 12;min-height:300px}
+body[data-mode=two] #cAbs,body[data-mode=two] #cEq{grid-column:span 6}
+body[data-mode=two] #cVis,body[data-mode=three] #cVis{min-height:520px}
+body[data-mode=three] .card{grid-column:span 12}
+body[data-mode=three] #cCh{min-height:300px}
+body[data-mode=two] #tabs,body[data-mode=three] #tabs{display:flex}
+#vis{flex:1;display:flex;flex-direction:column;gap:6px;min-height:0}
+#sw{height:46px;border-radius:10px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;transition:background .2s,box-shadow .2s;flex:none;color:var(--muted);background:var(--surface2)}
+.cw{position:relative;min-height:80px;flex:1}
+.cw canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#liw{flex:1.5;touch-action:none}
+.cap{font-size:11px;color:var(--muted)}
+.hero{background:var(--green-soft);border-radius:10px;padding:8px 12px;border:1px solid var(--border)}
+.hero small{color:var(--muted);display:block}
+.hero b{font-size:30px;color:var(--green);line-height:1.1}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.tile{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:5px 9px}
+.tile small{display:block;color:var(--muted);font-size:11px}
+.tile b{font-size:15px}
+#badge{display:inline-block;border-radius:99px;padding:3px 12px;font-weight:700;font-size:12px;background:var(--green-soft);color:var(--green);border:1px solid var(--green)}
+#badge.on{background:var(--orange-soft);color:var(--orange-ink);border-color:var(--orange)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.try{background:var(--orange-soft);color:var(--orange-ink);border:1px solid var(--orange);border-radius:99px;padding:5px 11px;cursor:pointer;font-size:12px;min-height:32px}
+.abs p{margin:0 0 6px}
+.abs ol{margin:0 0 8px;padding-left:20px}
+.abs li{margin-bottom:3px}
+.uc{display:flex;gap:6px;flex-wrap:wrap}
+.uc span{background:var(--green-soft);color:var(--green);border-radius:99px;padding:3px 10px;font-size:12px}
+.eqs{display:flex;flex-direction:column;gap:6px}
+.eq{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:5px 10px;font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.eq.hl{border-color:var(--orange);background:var(--orange-soft)}
+.eq small{font-size:11px;color:var(--muted);margin-left:auto}
+math .res{color:var(--orange-ink);font-weight:700}
+.tg{margin-bottom:6px}
+footer{background:var(--surface);border-top:1px solid var(--border);text-align:center;padding:5px 10px;font-size:12px;color:var(--muted)}
+#sw{position:relative;overflow:hidden;height:min(10vh,80px);min-height:56px}
+#sw canvas{position:absolute;inset:0;width:100%;height:100%}
+#swt{position:absolute;left:8px;bottom:4px;font-size:11px;font-weight:700;color:var(--text);background:var(--surface);border-radius:99px;padding:1px 9px;opacity:.92}
+header{background-size:200% 100%;animation:shift 14s ease-in-out infinite alternate}
+@keyframes shift{to{background-position:100% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{50%{transform:scale(1.1)}}
+.card{animation:rise .5s both;transition:box-shadow .25s,border-color .25s}
+#cRead{animation-delay:.06s}#cAbs{animation-delay:.12s}#cEq{animation-delay:.18s}#cCh{animation-delay:.24s}
+.card:hover{box-shadow:0 6px 18px var(--green-soft);border-color:var(--green2)}
+.btn,.try{transition:transform .12s,background .2s,border-color .2s}
+.btn:active,.try:active{transform:scale(.95)}.try:hover{transform:translateY(-2px)}
+.hero b{display:inline-block}.hero.pulse b{animation:pop .4s}
+.tile,.eq,#badge{transition:background .3s,border-color .3s,color .3s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:1099px){
+ .btn,select,.try{min-height:44px}
+ #ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .f{min-width:0}.grp{grid-column:1/-1}
+ input[type=range]{height:44px}
+ .hero b{font-size:26px}
+}
+@media(max-width:420px){#ctl{padding:6px 8px}h1{font-size:15px}.tiles{grid-template-columns:1fr 1fr}.eq{font-size:15px}}
+
+/* ===== Mobile / tablet fixes (<=1099px): page scrolls normally, nothing is clipped ===== */
+@media(max-width:1099px){
+ html{height:auto;overflow-x:hidden;-webkit-text-size-adjust:100%}
+ body,body[data-mode]{height:auto;min-height:100vh;min-height:100dvh;overflow:visible;max-width:100%}
+ header{padding:8px 12px;gap:8px 10px}
+ header svg{width:30px;height:30px}
+ .ttl{flex:1 1 180px;min-width:0}
+ header .chip{margin-left:40px}
+ header .btn{margin-left:auto;min-height:40px}
+ h1{font-size:16px;overflow-wrap:anywhere}
+ .sub{font-size:11px}
+ .chip{white-space:normal;font-size:11px}
+ select{font-size:16px;max-width:100%;width:100%}
+ #ctl{padding:8px 10px;gap:8px}
+ .f{min-width:0}
+ .f label{flex-wrap:wrap;gap:0 6px}
+ .grp{gap:6px}
+ .grp .btn{flex:1 1 auto}
+ input[type=range]{height:36px;margin:0}
+ #tabs{position:sticky;top:0;z-index:30;background:var(--bg);padding:6px 10px 0;gap:4px}
+ #tabs button{min-height:44px;font-size:13px;padding:4px 6px;min-width:0}
+ main,body[data-mode] main{flex:none;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:none;overflow:visible;padding:8px 10px;gap:10px;align-content:start}
+ body[data-mode] .card,body[data-mode] #cVis,body[data-mode] #cRead,body[data-mode] #cAbs,body[data-mode] #cEq,body[data-mode] #cCh{grid-column:1/-1!important;overflow:visible;min-width:0;max-width:100%}
+ body[data-mode] #cVis,body[data-mode] #cCh{min-height:0}
+ .card:hover{box-shadow:none}
+ .hero b{font-size:24px}
+ .tile b{font-size:14px;overflow-wrap:anywhere}
+ .eq{overflow-x:auto;max-width:100%}
+ .eq small{margin-left:0}
+ .chips .try,.uc span{flex:0 1 auto}
+ footer{padding:8px 10px}
+}
+@media(max-width:359px){#ctl{grid-template-columns:1fr}.tiles{grid-template-columns:1fr}.tile[style]{grid-column:auto!important}}
+@media(max-width:1099px) and (orientation:landscape) and (max-height:500px){
+ body[data-mode] #cVis{min-height:0}
+}
+@media(max-width:1099px){
+ #vis{flex:none;min-height:0}
+ #vis .cw{flex:none}
+ #sw{height:64px;min-height:56px}
+ #vis>.cw:nth-of-type(1),#vis>#sw+.cw{height:140px}
+ #liw{height:clamp(220px,60vw,360px)}
+ #cCh .cw{flex:none;height:clamp(200px,55vw,300px)}
+ /* drag the point horizontally; vertical swipes still scroll the page */
+ #liw,#liw canvas{touch-action:pan-y}
+ .cw canvas{touch-action:pan-y}
+ #ctl .f[style]{grid-column:1/-1}
+}
+</style>
+</head>
+<body data-mode="all">
+<header>
+<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="rgba(255,255,255,.15)"/><path d="M8 20h8M24 20h8M16 11v18l8-9z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M26 10l4-4M31 13l4-4" stroke="#ff9242" stroke-width="2.2" stroke-linecap="round"/></svg>
+<div class="ttl"><h1>LED and Laser Diode: Emission Wavelength and Threshold</h1><div class="sub">Physics for Electrical Engineering | 25PH103 | Interactive simulation</div></div>
+<span class="chip">Unit 4 - Physics of Semiconductors</span>
+<button class="btn" id="theme" aria-label="Toggle light or dark theme">Theme</button>
+</header>
+
+<section id="ctl" aria-label="Controls">
+<div class="f"><label for="mat">Material</label><select id="mat"><option value="1.42">GaAs (1.42 eV)</option><option value="2.26">GaP (2.26 eV)</option><option value="3.40">GaN (3.40 eV)</option><option value="2.00">AlGaInP (2.00 eV)</option><option value="c">Custom</option></select></div>
+<div class="f"><label for="eg"><span>Band gap E<sub>g</sub></span> <b id="egv"></b></label><input type="range" id="eg" min="1" max="3.6" step="0.01"></div>
+<div class="f"><label for="cur">Forward current I <b id="curv"></b></label><input type="range" id="cur" min="0" max="100" step="1"></div>
+<div class="f"><label for="ith"><span>Threshold I<sub>th</sub></span> <b id="ithv"></b></label><input type="range" id="ith" min="5" max="50" step="1"></div>
+<div class="f" style="flex:0 0 auto;min-width:0"><label id="ml">Mode</label><div class="grp seg" role="group" aria-labelledby="ml"><button class="btn" id="mLed" aria-pressed="false">LED</button><button class="btn" id="mLas" aria-pressed="true">Laser</button></div></div>
+<div class="grp" role="group" aria-label="Presets"><button class="btn" data-p="0">Red LED</button><button class="btn" data-p="1">GaAs laser</button><button class="btn" data-p="2">GaN laser</button></div>
+<div class="grp"><button class="btn pri" id="play" aria-pressed="false">Play</button><button class="btn" id="reset">Reset</button></div>
+</section>
+
+<div id="tabs" role="tablist"></div>
+
+<main>
+<section class="card" id="cVis" data-t="sim"><h2>Visual: colour, spectrum, light-current curve</h2>
+<div id="vis"><div id="sw"><canvas id="dio" role="img" aria-label="3D diode chip emitting photons"></canvas><span id="swt"></span></div><div class="cw" style="min-height:104px"><canvas id="sp" role="img" aria-label="Emission spectrum"></canvas></div><div class="cw" id="liw"><canvas id="li" role="img" aria-label="Light current curve. Drag the orange point to change current."></canvas></div><div class="cap">Drag the orange point on the light-current curve to change the current.</div></div></section>
+
+<section class="card" id="cRead" data-t="sim"><h2>Readouts</h2>
+<div class="hero" aria-live="polite" aria-atomic="true"><small>Emission wavelength</small><b id="rW"></b></div>
+<div class="tiles">
+<div class="tile"><small>Colour</small><b id="rC"></b></div>
+<div class="tile"><small>Photon energy</small><b id="rE"></b></div>
+<div class="tile"><small>Optical power</small><b id="rP"></b></div>
+<div class="tile"><small>Efficiency</small><b id="rEf"></b></div>
+<div class="tile" style="grid-column:span 2"><small>Mode</small><b id="rM"></b></div></div>
+<div><span id="badge"></span></div>
+<div class="chips" role="group" aria-label="Try these"><button class="try" data-t="0">Drop below threshold</button><button class="try" data-t="1">Just above threshold</button><button class="try" data-t="2">Switch to LED</button></div></section>
+
+<section class="card abs" id="cAbs" data-t="abs"><h2>Abstract</h2>
+<p>A light-emitting diode emits photons when electrons and holes recombine across the <b>band gap</b>, so photon energy equals E<sub>g</sub> and colour follows λ = 1240/E<sub>g</sub>. A laser diode adds optical feedback; above threshold current, stimulated emission dominates and light output rises steeply and narrows.</p>
+<ol><li>Photon energy equals the band gap, so a wider gap gives a shorter wavelength.</li><li>Below threshold, light is spontaneous and grows slowly with current.</li><li>Above threshold, stimulated emission gives a steep, narrow, bright output.</li></ol>
+<div class="uc"><span>Displays</span><span>Fibre optics</span><span>Barcode scanners</span><span>Laser pointers</span><span>Optical storage</span></div></section>
+
+<section class="card" id="cEq" data-t="eq"><h2>Equations</h2>
+<div class="grp tg seg" role="group" aria-label="Equation view"><button class="btn" id="tF" aria-pressed="true">Formulas</button><button class="btn" id="tV" aria-pressed="false">With your values</button></div>
+<div class="eqs" id="eqs"></div>
+<div class="cap" style="margin-top:6px">λ wavelength (nm), E<sub>g</sub> band gap (eV), I current (mA), I<sub>th</sub> threshold (mA), P optical power (mW), k and s slopes (0.03 and 0.6 mW/mA).</div></section>
+
+<section class="card" id="cCh" data-t="sim"><h2>Chart 2: wavelength vs band gap</h2><div class="cw" style="min-height:120px"><canvas id="c2" role="img" aria-label="Wavelength versus band gap"></canvas></div></section>
+</main>
+
+<footer>Made by VEDHA VIKASHINI D (715526106164) with Claude | ECE-C | Physics for Electrical Engineering</footer>
+
+<script>
+(function(){
+"use strict";
+var K=0.03,S=0.6,MATS=[1.42,2.26,3.40,2.00],NAMES=["GaAs","GaP","GaN","AlGaInP"];
+var tw={},prev=null,st,$=function(i){return document.getElementById(i)},root=document.documentElement;
+var DEF={eg:2.00,I:35,ith:20,laser:true};
+function clamp(v,a,b){v=+v;if(!isFinite(v))v=a;return Math.min(b,Math.max(a,v))}
+function f(x,d){return isFinite(x)?x.toFixed(d):"0"}
+function cv(n){return getComputedStyle(root).getPropertyValue(n).trim()}
+function reset(){st={eg:DEF.eg,I:DEF.I,ith:DEF.ith,laser:DEF.laser,play:false,dir:1}}
+reset();
+function lam(){return 1240/st.eg}
+function stim(){return st.laser&&st.I>st.ith}
+function pw(I){I=clamp(I,0,100);if(!st.laser)return K*I;if(I>st.ith)return K*st.ith+S*(I-st.ith);return K*I}
+function colName(l){if(l<380)return"Ultraviolet (invisible)";if(l<450)return"Violet / blue";if(l<495)return"Blue";if(l<570)return"Green";if(l<590)return"Yellow";if(l<620)return"Orange";if(l<=780)return"Red";return"Infrared (invisible)"}
+function rgb(l){var r=0,g=0,b=0,k;if(l<380||l>780)return null;
+if(l<440){r=(440-l)/60;b=1}else if(l<490){g=(l-440)/50;b=1}else if(l<510){g=1;b=(510-l)/20}else if(l<580){r=(l-510)/70;g=1}else if(l<645){r=1;g=(645-l)/65}else{r=1}
+k=l<420?.3+.7*(l-380)/40:l>700?.3+.7*(780-l)/80:1;
+return[r,g,b].map(function(c){return Math.round(255*Math.pow(c*k,.8))})}
+
+/* canvases */
+var cvs=[];
+function mk(id,draw){var c=$(id),p=c.parentNode,o={c:c,draw:draw,w:10,h:10};
+function sz(){var r=p.getBoundingClientRect(),d=window.devicePixelRatio||1;o.w=Math.max(10,r.width);o.h=Math.max(10,r.height);c.width=Math.round(o.w*d);c.height=Math.round(o.h*d);o.d=d;paint(o)}
+new ResizeObserver(sz).observe(p);cvs.push(o);return o}
+function paint(o){var x=o.c.getContext("2d");x.setTransform(o.d||1,0,0,o.d||1,0,0);x.clearRect(0,0,o.w,o.h);o.draw(x,o.w,o.h,o)}
+function frame(x,w,h,m,xl,yl){x.strokeStyle=cv("--grid");x.fillStyle=cv("--muted");x.lineWidth=1;x.font="11px system-ui";
+for(var i=0;i<=4;i++){var yy=m.t+(h-m.t-m.b)*i/4;x.beginPath();x.moveTo(m.l,yy);x.lineTo(w-m.r,yy);x.stroke()}
+x.strokeStyle=cv("--axis");x.beginPath();x.moveTo(m.l,m.t);x.lineTo(m.l,h-m.b);x.lineTo(w-m.r,h-m.b);x.stroke();
+x.textAlign="right";x.fillText(yl,m.l-4,m.t+8);x.textAlign="right";x.fillText(xl,w-m.r,h-3)}
+
+/* spectrum */
+function spec(x,w,h){var m={l:8,r:10,t:14,b:34},W=w-m.l-m.r,H=h-m.t-m.b,L=lam(),on=stim(),
+fw=on?2:Math.max(8,L*L*0.0465/1240),sg=fw/2.355,Pn=clamp(pw(st.I)/60,0,1);
+var amp=on?0.55+0.4*clamp((st.I-st.ith)/Math.max(1,100-st.ith),0,1):0.12+0.3*clamp(st.I/100,0,1);if(st.I<=0)amp=0;
+function X(l){return m.l+(l-300)/700*W}
+frame(x,w,h,m,"wavelength (nm)","intensity");
+x.textAlign="center";x.fillStyle=cv("--muted");for(var t=300;t<=1000;t+=100){x.fillText(t,X(t),h-m.b+13)}
+for(var l=380;l<=780;l+=2){var c=rgb(l);x.fillStyle="rgb("+c.join(",")+")";x.fillRect(X(l),h-m.b+17,X(l+2)-X(l)+1,7)}
+x.beginPath();x.moveTo(X(300),m.t+H);
+for(var q=300;q<=1000;q+=1){var v=amp*Math.exp(-Math.pow(q-L,2)/(2*sg*sg));x.lineTo(X(q),m.t+H-v*H)}
+x.lineTo(X(1000),m.t+H);x.closePath();x.fillStyle=cv("--green-soft");x.fill();x.strokeStyle=cv("--wave");x.lineWidth=2;x.stroke();
+x.strokeStyle=cv("--orange");x.setLineDash([4,3]);x.beginPath();x.moveTo(X(L),m.t);x.lineTo(X(L),m.t+H);x.stroke();x.setLineDash([]);
+x.fillStyle=cv("--orange-ink");x.font="bold 12px system-ui";x.textAlign=X(L)>w-70?"right":"left";x.fillText(f(L,0)+" nm",X(L)+(X(L)>w-70?-4:4),m.t+10)}
+
+/* light-current */
+function lic(x,w,h,o){var m={l:44,r:14,t:12,b:28},W=w-m.l-m.r,H=h-m.t-m.b;
+function X(i){return m.l+i/100*W}function Y(p){return m.t+H-clamp(p,0,60)/60*H}
+frame(x,w,h,m,"current I (mA)","P (mW)");x.fillStyle=cv("--muted");x.font="11px system-ui";x.textAlign="center";
+for(var i=0;i<=100;i+=25)x.fillText(i,X(i),h-m.b+13);x.textAlign="right";for(var p=0;p<=60;p+=15)x.fillText(p,m.l-5,Y(p)+4);
+if(st.laser){x.strokeStyle=cv("--orange");x.setLineDash([5,4]);x.beginPath();x.moveTo(X(st.ith),m.t);x.lineTo(X(st.ith),m.t+H);x.stroke();x.setLineDash([]);x.fillStyle=cv("--orange-ink");x.textAlign="left";x.fillText("I_th",X(st.ith)+4,m.t+11)}
+x.strokeStyle=cv("--wave");x.lineWidth=2.5;x.beginPath();for(var j=0;j<=100;j++){var px=X(j),py=Y(pw(j));j?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
+var ox=X(st.I),oy=Y(pw(st.I));o.pt=[ox,oy];
+x.strokeStyle=cv("--orange");x.lineWidth=1;x.setLineDash([2,3]);x.beginPath();x.moveTo(ox,oy);x.lineTo(ox,m.t+H);x.moveTo(ox,oy);x.lineTo(m.l,oy);x.stroke();x.setLineDash([]);
+var rr=8+3*Math.sin(performance.now()/300);x.fillStyle=cv("--orange-soft");x.beginPath();x.arc(ox,oy,rr+5,0,7);x.fill();x.fillStyle=cv("--orange");x.beginPath();x.arc(ox,oy,8,0,7);x.fill();x.strokeStyle=cv("--surface");x.lineWidth=2;x.stroke();o.m=m;o.W=W}
+
+/* chart 2 */
+function ch2(x,w,h){var m={l:44,r:14,t:12,b:28},W=w-m.l-m.r,H=h-m.t-m.b;
+function X(e){return m.l+(e-1)/2.6*W}function Y(l){return m.t+H-(l-300)/1000*H}
+frame(x,w,h,m,"band gap E_g (eV)","λ (nm)");x.fillStyle=cv("--muted");x.font="11px system-ui";x.textAlign="center";
+for(var e=1;e<=3.6;e+=.5)x.fillText(f(e,1),X(e),h-m.b+13);x.textAlign="right";for(var l=300;l<=1300;l+=250)x.fillText(l,m.l-5,Y(l)+4);
+x.strokeStyle=cv("--wave");x.lineWidth=2.5;x.beginPath();for(var i=0;i<=130;i++){var g=1+i*0.02,px=X(g),py=Y(1240/g);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
+x.font="11px system-ui";MATS.forEach(function(g,i){x.fillStyle=cv("--green2");x.beginPath();x.arc(X(g),Y(1240/g),4,0,7);x.fill();x.fillStyle=cv("--muted");x.textAlign="left";x.fillText(NAMES[i],X(g)+6,Y(1240/g)-6)});
+var ox=X(st.eg),oy=Y(lam());x.strokeStyle=cv("--orange");x.lineWidth=1;x.setLineDash([4,3]);x.beginPath();x.moveTo(ox,m.t);x.lineTo(ox,m.t+H);x.moveTo(m.l,oy);x.lineTo(w-m.r,oy);x.stroke();x.setLineDash([]);
+x.fillStyle=cv("--orange");x.beginPath();x.arc(ox,oy,7,0,7);x.fill()}
+
+var ph=[],tm=0,acc=0,dl=0;
+function dio(x,w,h){
+var now=performance.now(),dt=dl?Math.min(.05,(now-dl)/1000):0;dl=now;if(rm.matches)dt=0;tm+=dt;
+var on=stim(),P=pw(st.I),an=Math.sin(tm*.6)*.5+.4,ca=Math.cos(an),sa=Math.sin(an),ct=.88,sn=.48,sc=Math.min(w/6.2,h/2.9);
+function pr(p){var X=p[0]*ca+p[2]*sa,Z=-p[0]*sa+p[2]*ca,Y=p[1]*ct-Z*sn,D=p[1]*sn+Z*ct,f=5/(5+D);return[w*.3+X*sc*f,h*.5+Y*sc*f,D]}
+var B=[[-1.6,1.6,-.45,-.05,-.55,.55,"--green2"],[-1.6,1.6,-.05,.15,-.55,.55,"--orange"],[-1.6,1.6,.15,.55,-.55,.55,"--green"]],
+F=[[4,5,7,6,0],[0,1,3,2,.25],[0,4,6,2,.2],[1,5,7,3,.12],[0,1,5,4,0],[2,3,7,6,.35]],fl=[],C={};
+B.forEach(function(b){C[b[6]]=cv(b[6]);var v=[];for(var i=0;i<8;i++)v.push(pr([i&1?b[1]:b[0],i&2?b[3]:b[2],i&4?b[5]:b[4]]));
+F.forEach(function(q){var d=0,pts=q.slice(0,4).map(function(k){d+=v[k][2];return v[k]});fl.push({d:d,p:pts,s:q[4],c:b[6]})})});
+fl.sort(function(a,b){return b.d-a.d});
+fl.forEach(function(q){x.beginPath();q.p.forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.closePath();
+x.fillStyle=C[q.c];x.fill();x.fillStyle="rgba(0,0,0,"+q.s+")";x.fill();x.strokeStyle="rgba(0,0,0,.3)";x.lineWidth=1;x.stroke()});
+if(on){var a0=pr([1.6,.05,0]),a1=pr([3.4,.05,0]);x.strokeStyle="rgba(255,255,255,.85)";x.lineWidth=3;x.beginPath();x.moveTo(a0[0],a0[1]);x.lineTo(a1[0],a1[1]);x.stroke()}
+acc+=(st.I>0?(on?20+P*2:3+P*10):0)*dt;
+while(acc>=1&&ph.length<90){acc--;var g=Math.random()*6.283,u=Math.random()*2-1,q=Math.sqrt(1-u*u);
+ph.push(on?{x:-1.5+Math.random()*3,y:.05,z:(Math.random()-.5)*.8,vx:2.4,vy:0,vz:0,t:0,l:2}:{x:(Math.random()-.5)*3,y:.05,z:Math.random()-.5,vx:q*Math.cos(g)*.9,vy:u*.9,vz:q*Math.sin(g)*.9,t:0,l:.9})}
+acc=Math.min(acc,3);
+ph=ph.filter(function(p){p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.t+=dt;return p.t<p.l&&p.x<3.4});
+ph.forEach(function(p){var r=pr([p.x,p.y,p.z]),al=1-p.t/p.l;x.fillStyle="rgba(255,255,255,"+(.3+.7*al)+")";x.strokeStyle="rgba(0,0,0,.35)";x.beginPath();x.arc(r[0],r[1],on?3:2.3,0,7);x.fill();x.stroke()})}
+var oSp=mk("sp",spec),oLi=mk("li",lic),oC2=mk("c2",ch2),oD=mk("dio",dio);
+
+/* equations */
+function eqs(){var v=$("tV").getAttribute("aria-pressed")==="true",E=f(st.eg,2),L=f(lam(),0),P=f(pw(st.I),2),sp=!stim(),
+sub=function(a,b){return"<msub><mi>"+a+"</mi><mi>"+b+"</mi></msub>"},R=function(t){return'<mn class="res">'+t+"</mn>"},o=[];
+o.push(["Wavelength",v?"<mi>λ</mi><mo>=</mo><mfrac><mn>1240</mn><mn>"+E+"</mn></mfrac><mo>=</mo>"+R(L)+"<mi>nm</mi>":"<mi>λ</mi><mo>=</mo><mfrac><mn>1240</mn>"+sub("E","g")+"</mfrac>",true]);
+o.push(["Photon energy",v?sub("E","ph")+"<mo>=</mo>"+R(E)+"<mi>eV</mi>":sub("E","ph")+"<mo>=</mo>"+sub("E","g"),true]);
+o.push(["Spontaneous",v?sub("P","sp")+"<mo>=</mo><mn>"+K+"</mn><mo>×</mo><mn>"+f(st.I,0)+"</mn><mo>=</mo>"+R(f(K*st.I,2))+"<mi>mW</mi>":sub("P","sp")+"<mo>=</mo><mi>k</mi><mi>I</mi>",sp]);
+o.push(["Stimulated",v?"<mi>P</mi><mo>=</mo><mn>"+f(K*st.ith,2)+"</mn><mo>+</mo><mn>"+S+"</mn><mo>(</mo><mn>"+f(st.I,0)+"</mn><mo>−</mo><mn>"+f(st.ith,0)+"</mn><mo>)</mo><mo>=</mo>"+R(P)+"<mi>mW</mi>":"<mi>P</mi><mo>=</mo>"+sub("P","th")+"<mo>+</mo><mi>s</mi><mo>(</mo><mi>I</mi><mo>−</mo>"+sub("I","th")+"<mo>)</mo>",!sp]);
+$("eqs").innerHTML=o.map(function(e){return'<div class="eq'+(e[2]?" hl":"")+'"><math display="inline"><mrow>'+e[1]+"</mrow></math><small>"+e[0]+"</small></div>"}).join("")}
+
+/* update */
+function update(){
+st.eg=clamp(st.eg,1,3.6);st.I=clamp(st.I,0,100);st.ith=clamp(st.ith,5,50);
+var L=lam(),P=pw(st.I),el=st.I>0?clamp(100*P/(st.I*st.eg),0,100):0,c=rgb(L),on=stim();
+$("eg").value=st.eg;$("cur").value=st.I;$("ith").value=st.ith;
+$("egv").textContent=f(st.eg,2)+" eV";$("curv").textContent=f(st.I,0)+" mA";$("ithv").textContent=f(st.ith,0)+" mA";
+var mi=-1;MATS.forEach(function(g,i){if(Math.abs(g-st.eg)<.005)mi=i});$("mat").value=mi<0?"c":MATS[mi].toFixed(2);
+$("mLed").setAttribute("aria-pressed",!st.laser);$("mLas").setAttribute("aria-pressed",st.laser);$("ith").disabled=!st.laser;
+$("rW").textContent=f(L,0)+" nm";$("rC").textContent=colName(L);$("rE").textContent=f(st.eg,2)+" eV";$("rP").textContent=f(P,2)+" mW";$("rEf").textContent=f(el,1)+" %";
+$("rM").textContent=on?"Stimulated emission":"Spontaneous emission";
+var b=$("badge");b.className=on?"on":"";b.textContent=on?"Laser: above threshold":(st.laser?"Laser: below threshold":"LED mode");
+var sw=$("sw"),a=clamp(P/30,0,1);
+if(c){sw.style.background="rgba("+c.join(",")+","+(st.I>0?.35+.65*Math.max(a,.25):.2)+")";sw.style.boxShadow="0 0 "+Math.round(6+30*a)+"px rgb("+c.join(",")+")"}else{sw.style.background=cv("--surface2");sw.style.boxShadow="none"}
+$("swt").textContent=f(L,0)+" nm \u00b7 "+colName(L);
+if(prev!==null&&prev!==on){var hr=document.querySelector(".hero");hr.classList.remove("pulse");void hr.offsetWidth;hr.classList.add("pulse")}prev=on;
+eqs();cvs.forEach(paint)}
+
+function go(k,to,d){to=+to;if(rm.matches||Math.abs(st[k]-to)<1e-9){st[k]=to;return}tw[k]={a:st[k],b:to,t:performance.now(),d:d||550}}
+function step(now){var any=false;for(var k in tw){var o=tw[k],p=clamp((now-o.t)/o.d,0,1);st[k]=o.a+(o.b-o.a)*(1-Math.pow(1-p,3));any=true;if(p>=1)delete tw[k]}if(any)update()}
+/* events */
+function bind(id,fn){$(id).addEventListener("input",function(e){fn(e.target.value);tw={};update()})}
+bind("eg",function(v){st.eg=clamp(v,1,3.6)});bind("cur",function(v){st.I=clamp(v,0,100)});bind("ith",function(v){st.ith=clamp(v,5,50)});
+$("mat").addEventListener("change",function(e){if(e.target.value!=="c")st.eg=+e.target.value;update()});
+$("mLed").onclick=function(){st.laser=false;update()};$("mLas").onclick=function(){st.laser=true;update()};
+$("tF").onclick=function(){$("tF").setAttribute("aria-pressed",true);$("tV").setAttribute("aria-pressed",false);eqs()};
+$("tV").onclick=function(){$("tV").setAttribute("aria-pressed",true);$("tF").setAttribute("aria-pressed",false);eqs()};
+var P=[{eg:2.00,I:20,ith:20,laser:false},{eg:1.42,I:40,ith:15,laser:true},{eg:3.40,I:70,ith:40,laser:true}];
+document.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){var p=P[+b.dataset.p];st.laser=p.laser;go("eg",p.eg);go("I",p.I);go("ith",p.ith);update()}});
+document.querySelectorAll(".try").forEach(function(b){b.onclick=function(){var k=+b.dataset.t;if(k<2)st.laser=true;if(k===0)go("I",st.ith*.5);if(k===1)go("I",Math.min(100,st.ith+5));if(k===2)st.laser=false;update()}});
+$("reset").onclick=function(){tw={};reset();setPlay(false);update()};
+var rm=window.matchMedia("(prefers-reduced-motion: reduce)");
+function setPlay(v){st.play=v&&!rm.matches;$("play").textContent=st.play?"Pause":"Play";$("play").setAttribute("aria-pressed",st.play);if(st.play)last=0}
+$("play").onclick=function(){setPlay(!st.play)};
+if(rm.matches){$("play").title="Sweep is off because reduced motion is on"}
+var last=0;
+function loop(t){step(t);if(!rm.matches&&!document.hidden){paint(oD);paint(oLi)}if(st.play&&!document.hidden){if(last){var dt=Math.min(.1,(t-last)/1000);st.I+=st.dir*30*dt;if(st.I>=100){st.I=100;st.dir=-1}if(st.I<=0){st.I=0;st.dir=1}update()}last=t}else last=0;requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+document.addEventListener("visibilitychange",function(){last=0});
+
+/* drag operating point */
+var drag=false;
+function dr(e){tw={};var r=oLi.c.getBoundingClientRect(),m=oLi.m;if(!m)return;st.I=Math.round(clamp((e.clientX-r.left-m.l)/oLi.W*100,0,100));update()}
+oLi.c.addEventListener("pointerdown",function(e){drag=true;oLi.c.setPointerCapture(e.pointerId);dr(e)});
+oLi.c.addEventListener("pointermove",function(e){if(drag)dr(e)});
+oLi.c.addEventListener("pointerup",function(){drag=false});oLi.c.addEventListener("pointercancel",function(){drag=false});
+oLi.c.setAttribute("tabindex","0");
+oLi.c.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowUp"){st.I=clamp(st.I+1,0,100);update();e.preventDefault()}if(e.key==="ArrowLeft"||e.key==="ArrowDown"){st.I=clamp(st.I-1,0,100);update();e.preventDefault()}});
+
+/* theme */
+$("theme").onclick=function(){var dark=cv("--bg")==="#06110e";root.setAttribute("data-theme",dark?"light":"dark");update()};
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){update()});
+
+/* layout and tabs */
+var mode="all",cur="sim";
+function tabKey(c){var t=c.dataset.t;return mode==="two"&&(t==="abs"||t==="eq")?"ae":t}
+function layout(){var w=innerWidth,h=innerHeight,nm=w>=1100&&h>=940?"all":(w>=1100?"two":"three");
+if(nm!==mode||!$("tabs").children.length){mode=nm;document.body.dataset.mode=mode;var T=mode==="two"?[["sim","Simulation"],["ae","Abstract & equations"]]:mode==="three"?[["sim","Simulation"],["abs","Abstract"],["eq","Equations"]]:[];
+if(!T.some(function(t){return t[0]===cur}))cur="sim";
+$("tabs").innerHTML="";T.forEach(function(t){var b=document.createElement("button");b.textContent=t[1];b.setAttribute("role","tab");b.setAttribute("aria-selected",t[0]===cur);b.onclick=function(){cur=t[0];layout();show()};$("tabs").appendChild(b)})}
+show()}
+function show(){[].forEach.call($("tabs").children,function(b,i){})
+document.querySelectorAll("main .card").forEach(function(c){c.hidden=!(mode==="all"||tabKey(c)===cur)});
+[].forEach.call($("tabs").children,function(b){b.setAttribute("aria-selected",b.textContent===({sim:"Simulation",ae:"Abstract & equations",abs:"Abstract",eq:"Equations"})[cur])});
+requestAnimationFrame(function(){cvs.forEach(function(o){var r=o.c.parentNode.getBoundingClientRect();if(r.width>0)paint(o)})})}
+window.addEventListener("resize",layout);
+layout();update();
+})();
+</script>
+</body>
+</html>
